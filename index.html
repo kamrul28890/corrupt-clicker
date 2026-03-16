@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhai Saheb Prototype</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Prototype build</p>
+        <h1>Bhai Saheb</h1>
+        <p class="subtitle">Satirical climb from footpath hustle to state power</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="save-button" class="secondary-button">Save</button>
+        <button id="reset-button" class="danger-button">Reset</button>
+      </div>
+    </header>
+
+    <div id="banner" class="banner hidden"></div>
+
+    <main class="layout">
+      <section class="panel hero-panel">
+        <div class="portrait-card">
+          <div id="portrait-stage" class="portrait-stage">
+            <img id="portrait-image" class="portrait-image hidden" alt="Rahim portrait">
+            <span id="portrait-fallback" class="portrait-fallback">T1</span>
+          </div>
+          <div class="tier-copy">
+            <p id="tier-location" class="kicker"></p>
+            <h2 id="tier-name"></h2>
+            <p id="tier-summary" class="muted"></p>
+          </div>
+        </div>
+
+        <button id="primary-action" class="primary-action"></button>
+        <p id="click-flavor" class="click-flavor"></p>
+
+        <div class="resource-grid">
+          <article class="resource-card">
+            <p class="resource-label">Cash</p>
+            <p id="cash-value" class="resource-value"></p>
+          </article>
+          <article class="resource-card">
+            <p class="resource-label">Cash / sec</p>
+            <p id="cash-rate" class="resource-value"></p>
+          </article>
+          <article class="resource-card">
+            <p class="resource-label">Black money</p>
+            <p id="black-money-value" class="resource-value"></p>
+          </article>
+          <article class="resource-card">
+            <p class="resource-label">Cleaned / sec</p>
+            <p id="laundering-rate-value" class="resource-value"></p>
+          </article>
+          <article class="resource-card">
+            <p class="resource-label">Influence</p>
+            <p id="influence-value" class="resource-value"></p>
+          </article>
+          <article class="resource-card">
+            <p class="resource-label">Public support</p>
+            <p id="support-value" class="resource-value"></p>
+          </article>
+          <article class="resource-card">
+            <p class="resource-label">Fear</p>
+            <p id="fear-value" class="resource-value"></p>
+          </article>
+          <article class="resource-card">
+            <p class="resource-label">Connections</p>
+            <p id="connections-value" class="resource-value"></p>
+          </article>
+        </div>
+
+        <section class="goal-card">
+          <div class="section-title-row">
+            <h3>Current tier goals</h3>
+            <span id="tier-label-chip" class="chip"></span>
+          </div>
+          <ul id="goal-list" class="goal-list"></ul>
+        </section>
+      </section>
+
+      <section class="panel empire-panel">
+        <div class="section-title-row">
+          <h3>Empire buildout</h3>
+          <div class="tab-row">
+            <button class="tab active" data-tab="businesses">Businesses</button>
+            <button class="tab" data-tab="laundry">Laundry</button>
+            <button class="tab" data-tab="office">Office</button>
+            <button class="tab" data-tab="coalition">Coalition</button>
+            <button class="tab" data-tab="ministry">Ministry</button>
+            <button class="tab" data-tab="legacy">Legacy</button>
+            <button class="tab" data-tab="media">Media</button>
+            <button class="tab" data-tab="immunity">Immunity</button>
+            <button class="tab" data-tab="upgrades">Upgrades</button>
+            <button class="tab" data-tab="people">Network</button>
+            <button class="tab" data-tab="roadmap">Roadmap</button>
+          </div>
+        </div>
+
+        <div id="businesses-view" class="tab-panel active"></div>
+        <div id="laundry-view" class="tab-panel"></div>
+        <div id="office-view" class="tab-panel"></div>
+        <div id="coalition-view" class="tab-panel"></div>
+        <div id="ministry-view" class="tab-panel"></div>
+        <div id="legacy-view" class="tab-panel"></div>
+        <div id="media-view" class="tab-panel"></div>
+        <div id="immunity-view" class="tab-panel"></div>
+        <div id="upgrades-view" class="tab-panel"></div>
+        <div id="people-view" class="tab-panel"></div>
+        <div id="roadmap-view" class="tab-panel"></div>
+      </section>
+
+      <aside class="panel status-panel">
+        <section class="status-card">
+          <div class="section-title-row">
+            <h3>ACC pressure</h3>
+            <span id="acc-label" class="chip warning-chip"></span>
+          </div>
+          <div class="meter-shell meter-shell-acc">
+            <div id="acc-fill" class="meter-fill meter-fill-acc"></div>
+          </div>
+          <p id="acc-copy" class="muted"></p>
+        </section>
+
+        <section class="status-card">
+          <div class="section-title-row">
+            <h3>Media pressure</h3>
+            <span id="media-label" class="chip warning-chip"></span>
+          </div>
+          <div class="meter-shell meter-shell-media">
+            <div id="media-fill" class="meter-fill meter-fill-media"></div>
+          </div>
+          <p id="media-copy" class="muted"></p>
+        </section>
+
+        <section class="status-card">
+          <div class="section-title-row">
+            <h3>Institutional pressure</h3>
+            <span id="institutional-label" class="chip warning-chip"></span>
+          </div>
+          <div class="meter-shell meter-shell-institutional">
+            <div id="institutional-fill" class="meter-fill meter-fill-institutional"></div>
+          </div>
+          <p id="institutional-copy" class="muted"></p>
+        </section>
+
+        <section class="status-card">
+          <div class="section-title-row">
+            <h3>Coalition stability</h3>
+            <span id="coalition-label" class="chip"></span>
+          </div>
+          <div class="meter-shell meter-shell-coalition">
+            <div id="coalition-fill" class="meter-fill meter-fill-coalition"></div>
+          </div>
+          <p id="coalition-copy" class="muted"></p>
+        </section>
+
+        <section class="status-card">
+          <div class="section-title-row">
+            <h3>Bureaucratic control</h3>
+            <span id="ministry-label" class="chip"></span>
+          </div>
+          <div class="meter-shell meter-shell-ministry">
+            <div id="ministry-fill" class="meter-fill meter-fill-ministry"></div>
+          </div>
+          <p id="ministry-copy" class="muted"></p>
+        </section>
+
+        <section class="status-card">
+          <div class="section-title-row">
+            <h3>Legacy score</h3>
+            <span id="legacy-label" class="chip"></span>
+          </div>
+          <div class="meter-shell meter-shell-legacy">
+            <div id="legacy-fill" class="meter-fill meter-fill-legacy"></div>
+          </div>
+          <p id="legacy-copy" class="muted"></p>
+        </section>
+
+        <section class="status-card">
+          <div class="section-title-row">
+            <h3>Street heat</h3>
+            <span id="heat-label" class="chip warning-chip"></span>
+          </div>
+          <div class="meter-shell">
+            <div id="heat-fill" class="meter-fill"></div>
+          </div>
+          <p id="heat-copy" class="muted"></p>
+          <p id="income-warning" class="warning-copy hidden"></p>
+        </section>
+
+        <section id="event-card" class="event-card hidden"></section>
+
+        <section class="status-card">
+          <div class="section-title-row">
+            <h3>Activity log</h3>
+            <span class="chip">Live</span>
+          </div>
+          <ul id="activity-log" class="activity-log"></ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <footer class="ticker-bar">
+    <span class="ticker-label">Breaking</span>
+    <div class="ticker-window">
+      <span id="ticker-track" class="ticker-track"></span>
+    </div>
+  </footer>
+
+  <div id="floating-layer" class="floating-layer"></div>
+
+  <div id="jail-overlay" class="jail-overlay hidden">
+    <div class="jail-panel">
+      <p class="kicker jail-kicker">Temporary setback</p>
+      <h2>Rahim Is In Jail</h2>
+      <p id="jail-copy" class="muted">Passive income falls while Rahim waits for somebody useful to pick up the phone.</p>
+      <p id="jail-countdown" class="jail-countdown"></p>
+      <button id="bail-button" class="danger-button">Pay bail</button>
+    </div>
+  </div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/game.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
+
+
+
+

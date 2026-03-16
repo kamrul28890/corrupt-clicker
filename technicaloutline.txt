@@ -1,0 +1,1438 @@
+Table of Contents
+BHAI SAHEB — Technical Design & Developer Outline	1
+From Footpath to Fonobhaban: Engineering a Satirical Clicker	1
+TABLE OF CONTENTS	1
+1. PROJECT ARCHITECTURE OVERVIEW	1
+Design Principles	1
+2. FILE & FOLDER STRUCTURE	1
+3. CORE GAME LOOP & TICK ENGINE	1
+The Tick	1
+Tab Visibility / Offline Progress	1
+4. STATE MANAGEMENT	1
+State Schema	1
+5. RESOURCE SYSTEM	1
+Resource Tick	1
+Resource Display Formatting	1
+6. TIER & PROGRESSION SYSTEM	1
+Tier Definition Schema	1
+Tier Unlock Logic	1
+7. BUSINESS / PASSIVE INCOME ENGINE	1
+Business Schema	1
+Business Cost Formula	1
+Business Multiplier Stack	1
+8. UPGRADE SYSTEM	1
+Upgrade Schema	1
+Upgrade Purchase Logic	1
+9. CLICK ACTION SYSTEM	1
+Click Handler	1
+Click Multiplier Recalculation	1
+10. EVENT & THREAT SYSTEM	1
+Event Schema	1
+Threat Tick Logic	1
+11. PEOPLE (BRIBERY) SYSTEM	1
+People Schema	1
+People Panel Rendering	1
+12. LAUNDERING MECHANIC	1
+13. ELECTION MINI-GAME	1
+14. UI LAYOUT & RENDERING	1
+DOM Structure	1
+Render Loop	1
+15. NEWS TICKER ENGINE	1
+16. ACHIEVEMENTS SYSTEM	1
+17. SAVE / LOAD SYSTEM	1
+18. AUDIO ENGINE	1
+19. DATA FILES REFERENCE	1
+Counts & Scale	1
+Localization Notes	1
+20. DEVELOPMENT PHASES & MILESTONES	1
+Phase 0 — Scaffolding (1–2 weeks)	1
+Phase 1 — Core Loop, Tiers 1–3 (3–4 weeks)	1
+Phase 2 — Criminal Infrastructure, Tiers 4–6 (3–4 weeks)	1
+Phase 3 — Political Ascent, Tiers 7–10 (4–5 weeks)	1
+Phase 4 — Apex & Endings, Tiers 11–12 (3 weeks)	1
+Phase 5 — Polish (2–3 weeks)	1
+Contributor Quick-Start	1
+Adding a New Business	1
+Adding a New Event	1
+Tech Debt & Known Constraints	1
+
+BHAI SAHEB — Technical Design & Developer Outline
+From Footpath to Fonobhaban: Engineering a Satirical Clicker
+Document Type: Technical Implementation Guide
+Version: 1.0
+Audience: Frontend developers, game designers, open-source contributors
+Stack: Vanilla JavaScript (ES6+), HTML5, CSS3 — no frameworks required
+Target: Single-file browser game, desktop-first
+________________________________________
+TABLE OF CONTENTS
+1.	Project Architecture Overview
+
+2.	File & Folder Structure
+
+3.	Core Game Loop & Tick Engine
+
+4.	State Management
+
+5.	Resource System
+
+6.	Tier & Progression System
+
+7.	Business / Passive Income Engine
+
+8.	Upgrade System
+
+9.	Click Action System
+
+10.	Event & Threat System
+
+11.	People (Bribery) System
+
+12.	Laundering Mechanic
+
+13.	Election Mini-Game
+
+14.	UI Layout & Rendering
+
+15.	News Ticker Engine
+
+16.	Achievements System
+
+17.	Save / Load System
+
+18.	Audio Engine
+
+19.	Data Files Reference
+
+20.	Development Phases & Milestones
+________________________________________
+1. PROJECT ARCHITECTURE OVERVIEW
+Bhai Saheb is architecturally inspired by Clicking Bad (nullism/clickingbad): a self-contained, single-page browser application with no backend, no build step required, and no external dependencies. The game runs entirely in the browser using localStorage for persistence.
+Design Principles
+Keep it flat. No React, no Vue, no bundler. A developer should be able to open index.html in a browser and play. This keeps the barrier to contribution as low as possible.
+Separate data from logic. All game content (businesses, upgrades, people, events, tiers, flavor text) lives in data/ JSON/JS files. The engine reads from these. Adding a new business should require zero changes to engine code.
+Tick-driven, not event-driven. All passive income, threat escalation, and resource decay runs on a central game tick (100ms). Manual clicks dispatch events into the same state. This keeps the game deterministic and easy to debug.
+Offline-first. The game works with no internet connection after first load. All assets inline or local.
+________________________________________
+2. FILE & FOLDER STRUCTURE
+bhai-saheb/
+├── index.html                  # Single entry point. Loads everything.
+├── README.md
+├── LICENSE.md
+│
+├── css/
+│   ├── main.css                # Layout, panels, responsive grid
+│   ├── theme.css               # Color variables, typography
+│   ├── animations.css          # Click effects, threat alerts, portraits
+│   └── ticker.css              # Scrolling news ticker
+│
+├── js/
+│   ├── engine/
+│   │   ├── core.js             # Game loop, tick, init
+│   │   ├── state.js            # Central state object + mutation helpers
+│   │   ├── resources.js        # Resource tick calculations
+│   │   ├── events.js           # Random event scheduler & dispatcher
+│   │   └── save.js             # Serialize / deserialize / localStorage
+│   │
+│   ├── systems/
+│   │   ├── businesses.js       # Passive income: buy, tick, upgrade
+│   │   ├── upgrades.js         # Upgrade purchase, unlock logic
+│   │   ├── clicks.js           # Manual click handlers + multipliers
+│   │   ├── people.js           # Bribery purchases, effect application
+│   │   ├── laundry.js          # Black/White money ratio, laundering tick
+│   │   ├── threats.js          # ACC, RAB, journalist, rival logic
+│   │   ├── elections.js        # Election mini-game FSM
+│   │   ├── tiers.js            # Tier unlock checks, transition logic
+│   │   └── achievements.js     # Achievement tracking & unlock
+│   │
+│   ├── ui/
+│   │   ├── render.js           # Master render loop (called each tick)
+│   │   ├── panels.js           # Left/center/right panel renderers
+│   │   ├── ticker.js           # News ticker generation & scroll
+│   │   ├── portrait.js         # Rahim portrait tier transitions
+│   │   ├── modals.js           # Event popups, jail screen, election screen
+│   │   └── notifications.js    # Toast messages, floating text on click
+│   │
+│   └── utils/
+│       ├── format.js           # Number formatting (৳1.2M, ৳4.5B, etc.)
+│       ├── random.js           # Seeded RNG, weighted random helpers
+│       └── dom.js              # querySelector wrappers, class helpers
+│
+├── data/
+│   ├── tiers.js                # 12 tier definitions
+│   ├── businesses.js           # All passive income sources
+│   ├── upgrades.js             # All upgrades per tier
+│   ├── people.js               # All bribeable NPCs
+│   ├── events.js               # All random threat/reward events
+│   ├── achievements.js         # Achievement definitions
+│   ├── ticker_templates.js     # News headline templates
+│   └── flavor_text.js          # Click flavor text per tier
+│
+└── assets/
+    ├── portraits/              # Rahim portrait per tier (SVG preferred)
+    ├── icons/                  # Business, upgrade, people icons (SVG)
+    ├── audio/                  # Sound effects (MP3/OGG)
+    └── fonts/                  # Bengali + Latin web fonts
+Distribution note: For the “single file” release build, a Python script (build.py) inlines all CSS, JS, and base64-encodes assets into one bhai-saheb.html. Players can save this file locally and play offline forever.
+________________________________________
+3. CORE GAME LOOP & TICK ENGINE
+The Tick
+The game runs on a single setInterval at 100ms (10 ticks/second). Each tick:
+// js/engine/core.js
+const TICK_RATE_MS = 100;
+const TICKS_PER_SECOND = 1000 / TICK_RATE_MS; // = 10
+
+function gameTick() {
+  const now = Date.now();
+  const delta = (now - state.lastTick) / 1000; // seconds since last tick
+  state.lastTick = now;
+
+  // 1. Compute and apply passive income
+  resources.tick(delta);
+
+  // 2. Apply laundering
+  laundry.tick(delta);
+
+  // 3. Escalate / decay threat meters
+  threats.tick(delta);
+
+  // 4. Check for random events
+  events.roll(delta);
+
+  // 5. Check tier unlock conditions
+  tiers.checkUnlock();
+
+  // 6. Check achievements
+  achievements.check();
+
+  // 7. Re-render UI (throttled to ~30fps)
+  if (now - state.lastRender > 33) {
+    render.frame();
+    state.lastRender = now;
+  }
+
+  // 8. Auto-save every 60 seconds
+  if (now - state.lastSave > 60000) {
+    save.auto();
+    state.lastSave = now;
+  }
+}
+
+let gameInterval = null;
+
+function init() {
+  save.load(); // Loads or creates fresh state
+  gameInterval = setInterval(gameTick, TICK_RATE_MS);
+  ticker.start();
+  audio.init();
+}
+Tab Visibility / Offline Progress
+When the player returns after closing the tab, the game calculates offline earnings:
+// js/engine/save.js
+function calculateOfflineEarnings(savedState) {
+  const secondsAway = (Date.now() - savedState.lastTick) / 1000;
+  const cappedSeconds = Math.min(secondsAway, 8 * 3600); // 8 hour cap
+  const offlineMultiplier = 0.5; // 50% efficiency when offline
+
+  const earnings = savedState.passivePerSecond * cappedSeconds * offlineMultiplier;
+  return { taka: earnings, seconds: cappedSeconds };
+}
+On load, show a modal: “Rahim Mia was ‘working’ while you were away. He collected ৳4.2M in 3 hours. No questions asked.”
+________________________________________
+4. STATE MANAGEMENT
+All game state lives in a single plain JavaScript object. No reactive framework. Mutations happen through explicit setter functions that also flag dirty UI panels.
+State Schema
+// js/engine/state.js
+
+const DEFAULT_STATE = {
+  // Meta
+  version: "0.1.0",
+  lastTick: Date.now(),
+  lastSave: Date.now(),
+  lastRender: 0,
+  totalTimePlayed: 0,           // seconds
+  gameStarted: Date.now(),
+
+  // Current tier
+  tier: 1,
+  tierUnlocked: [1],            // all tiers ever unlocked (no regression)
+
+  // Resources
+  taka: 0,                      // current white/clean money
+  blackMoney: 0,                // unlaunchered money
+  totalTakaEarned: 0,
+  influence: 0,
+  fear: 0,
+  publicSupport: 0,
+  connections: 0,
+
+  // Per-second rates (recalculated each tick or on purchase)
+  takaPerSecond: 0,
+  blackMoneyPerSecond: 0,
+  laundryPerSecond: 0,
+  influencePerSecond: 0,
+  publicSupportPerSecond: 0,
+
+  // Click state
+  clicksTotal: 0,
+  takaPerClick: 1,
+  blackMoneyPerClick: 0,
+  influencePerClick: 0,
+
+  // Businesses owned: { businessId: count }
+  businesses: {},
+
+  // Upgrades purchased: Set stored as array for JSON compat
+  upgradesPurchased: [],
+
+  // People bribed: { personId: true }
+  peopleBought: {},
+
+  // Threats
+  accLevel: 0,                  // 0–100
+  rabActive: false,
+  jailUntil: 0,                 // timestamp; 0 = not in jail
+  jailCount: 0,
+
+  // Active event: null or { eventId, expiresAt, ... }
+  activeEvent: null,
+
+  // Election state
+  electionState: null,          // null or FSM object
+
+  // Achievements: Set as array
+  achievementsUnlocked: [],
+
+  // News ticker
+  tickerMessages: [],           // rolling queue
+
+  // Stats (for achievements and display)
+  stats: {
+    totalBiryaniSpent: 0,
+    totalBribesGiven: 0,
+    totalPeopleBought: 0,
+    totalElectionsWon: 0,
+    totalJailEscapes: 0,
+    totalNewspapersBought: 0,
+    totalUpgradesPurchased: 0,
+    businessesOwned: 0,
+  }
+};
+
+// Active game state (mutable)
+let state = deepClone(DEFAULT_STATE);
+
+// Mutation helpers
+function addTaka(amount) {
+  state.taka += amount;
+  state.totalTakaEarned += amount;
+  dirtyPanels.resources = true;
+}
+
+function spendTaka(amount) {
+  if (state.taka < amount) return false;
+  state.taka -= amount;
+  dirtyPanels.resources = true;
+  return true;
+}
+
+// ... similar for all resources
+
+export { state, DEFAULT_STATE, addTaka, spendTaka, ... };
+________________________________________
+5. RESOURCE SYSTEM
+Resource Tick
+// js/engine/resources.js
+
+function tick(delta) {
+  // Recalculate rates from owned businesses + upgrades + people
+  recalculateRates();
+
+  // Apply income
+  state.addTaka(state.takaPerSecond * delta);
+  state.blackMoney += state.blackMoneyPerSecond * delta;
+  state.influence += state.influencePerSecond * delta;
+  state.publicSupport += state.publicSupportPerSecond * delta;
+
+  // Fear decays naturally (people get used to it)
+  state.fear = Math.max(0, state.fear - 0.5 * delta);
+
+  // Public support decays slowly (people forget)
+  state.publicSupport = Math.max(0, state.publicSupport - 2 * delta);
+
+  // Connections decay very slowly
+  state.connections = Math.max(0, state.connections - 0.1 * delta);
+}
+
+function recalculateRates() {
+  let tps = 0;           // taka/sec
+  let bmps = 0;          // black money/sec
+  let ips = 0;           // influence/sec
+  let pps = 0;           // public support/sec
+
+  // Sum all owned businesses
+  for (const [id, count] of Object.entries(state.businesses)) {
+    const biz = BUSINESSES[id];
+    if (!biz) continue;
+    const multiplier = getBusinessMultiplier(id); // from upgrades + people
+    tps  += biz.takaPerSec     * count * multiplier;
+    bmps += biz.blackPerSec    * count * multiplier;
+    ips  += biz.influencePerSec* count * multiplier;
+    pps  += biz.supportPerSec  * count * multiplier;
+  }
+
+  // Apply global multipliers from purchased upgrades
+  const globalMult = getGlobalMultiplier();
+  state.takaPerSecond          = tps  * globalMult;
+  state.blackMoneyPerSecond    = bmps * globalMult;
+  state.influencePerSecond     = ips;
+  state.publicSupportPerSecond = pps;
+}
+Resource Display Formatting
+// js/utils/format.js
+
+function formatTaka(n) {
+  if (n >= 1e12) return `৳${(n / 1e12).toFixed(2)}T`;  // trillion
+  if (n >= 1e9)  return `৳${(n / 1e9).toFixed(2)}B`;   // billion (Koti koti)
+  if (n >= 1e6)  return `৳${(n / 1e6).toFixed(2)M`;    // million
+  if (n >= 1e3)  return `৳${(n / 1e3).toFixed(1)}K`;
+  return `৳${Math.floor(n)}`;
+}
+
+// Flavor aliases used in tooltip text
+const BANGLE_NUMBERS = {
+  1e2:  "এক শত",
+  1e3:  "এক হাজার",
+  1e5:  "এক লাখ",
+  1e7:  "এক কোটি",
+  1e9:  "একশো কোটি",
+  1e12: "এক লাখ কোটি",
+};
+________________________________________
+6. TIER & PROGRESSION SYSTEM
+Tier Definition Schema
+// data/tiers.js  (abbreviated example)
+
+export const TIERS = {
+  1: {
+    id: 1,
+    name: "The Footpath Philosopher",
+    nameBn: "ফুটপাথের দার্শনিক",
+    location: "Outside Gulshan Tea Stall, Dhaka",
+    clickAction: {
+      id: "beg",
+      label: "BEG",
+      labelBn: "ভিক্ষা করুন",
+      takaPerClick: 1,
+      blackPerClick: 0,
+      fearPerClick: 0,
+      influencePerClick: 0,
+      flavors: [
+        "Bhai, ekta taka diben?",
+        "Khuda lagse...",
+        "Amaar ma amar!",
+        "Chacha, Allah-r wasste...",
+      ],
+    },
+    unlockCondition: null,          // Always starts at tier 1
+    completionCondition: {
+      totalTakaEarned: 2000,
+    },
+    portraitAsset: "portrait_t1.svg",
+    bgMusic: "audio/baul_sad.mp3",
+    businesses: ["sympathetic_auntie", "rickshaw_parking", "beggar_network"],
+    upgrades:   ["torn_shirt_upgrade", "sad_face_upgrade", "sad_story_upgrade", "cute_kid_upgrade"],
+    threats:    ["local_mastaan"],
+  },
+  2: {
+    id: 2,
+    name: "The Street Entrepreneur",
+    nameBn: "রাস্তার উদ্যোক্তা",
+    // ...
+  },
+  // ... tiers 3–12
+};
+Tier Unlock Logic
+// js/systems/tiers.js
+
+function checkUnlock() {
+  const current = state.tier;
+  const next = current + 1;
+  if (!TIERS[next]) return; // Already at max tier
+
+  const cond = TIERS[current].completionCondition;
+  let met = true;
+
+  if (cond.totalTakaEarned && state.totalTakaEarned < cond.totalTakaEarned) met = false;
+  if (cond.influence       && state.influence       < cond.influence)       met = false;
+  if (cond.publicSupport   && state.publicSupport   < cond.publicSupport)   met = false;
+  if (cond.fear            && state.fear            < cond.fear)            met = false;
+  if (cond.laundryRatio    && getLaundryRatio()     < cond.laundryRatio)    met = false;
+  if (cond.electionWon     && !state.electionWon)                           met = false;
+
+  if (met) transitionToTier(next);
+}
+
+function transitionToTier(n) {
+  state.tier = n;
+  state.tierUnlocked.push(n);
+
+  // Show tier-up modal
+  modals.showTierUp(TIERS[n]);
+
+  // Unlock new businesses, upgrades
+  businesses.refreshAvailable();
+  upgrades.refreshAvailable();
+  threats.refreshActive();
+
+  // Achievement check
+  achievements.onTierUp(n);
+
+  // Music transition
+  audio.crossfadeTo(TIERS[n].bgMusic);
+
+  // Portrait swap
+  portrait.transitionTo(n);
+}
+________________________________________
+7. BUSINESS / PASSIVE INCOME ENGINE
+Business Schema
+// data/businesses.js  (examples)
+
+export const BUSINESSES = {
+
+  sympathetic_auntie: {
+    id: "sympathetic_auntie",
+    name: "Sympathetic Auntie",
+    nameBn: "দয়ালু আন্টি",
+    tier: 1,
+    baseCost: 50,
+    costScaling: 1.15,          // price = baseCost * scaling^owned
+    takaPerSec: 2,
+    blackPerSec: 0,
+    influencePerSec: 0,
+    supportPerSec: 0.1,
+    flavor: "Gives you rice and pocket money. Occasionally scolds you about your life choices.",
+    icon: "icons/auntie.svg",
+    maxOwnable: null,           // unlimited
+  },
+
+  road_project: {
+    id: "road_project",
+    name: "Road Project (Perpetually Under Construction)",
+    nameBn: "সড়ক প্রকল্প (চিরনির্মাণাধীন)",
+    tier: 7,
+    baseCost: 5_000_000,
+    costScaling: 1.12,
+    takaPerSec: 50_000,
+    blackPerSec: 30_000,        // Generates black money too
+    influencePerSec: 10,
+    supportPerSec: 5,
+    flavor: "Same road. Different contractor. Same Rahim.",
+    icon: "icons/road.svg",
+  },
+
+  // ...
+};
+Business Cost Formula
+// js/systems/businesses.js
+
+function getCost(businessId, currentOwned) {
+  const biz = BUSINESSES[businessId];
+  return Math.ceil(biz.baseCost * Math.pow(biz.costScaling, currentOwned));
+}
+
+function buy(businessId) {
+  const owned = state.businesses[businessId] || 0;
+  const cost = getCost(businessId, owned);
+
+  if (!state.spendTaka(cost)) return false;
+
+  state.businesses[businessId] = owned + 1;
+  state.stats.businessesOwned++;
+  resources.recalculateRates();
+  achievements.onPurchase(businessId);
+  render.dirtyPanel("businesses");
+  return true;
+}
+Business Multiplier Stack
+Multipliers from upgrades, people, and tier bonuses stack multiplicatively:
+function getBusinessMultiplier(businessId) {
+  let mult = 1.0;
+
+  // From upgrades
+  for (const upId of state.upgradesPurchased) {
+    const up = UPGRADES[upId];
+    if (up.target === businessId || up.target === "all_businesses") {
+      mult *= up.multiplier;
+    }
+  }
+
+  // From people bought
+  for (const personId of Object.keys(state.peopleBought)) {
+    const p = PEOPLE[personId];
+    if (p.businessBonus && (p.businessBonus.target === businessId || p.businessBonus.target === "all")) {
+      mult *= p.businessBonus.multiplier;
+    }
+  }
+
+  return mult;
+}
+________________________________________
+8. UPGRADE SYSTEM
+Upgrade Schema
+// data/upgrades.js
+
+export const UPGRADES = {
+
+  sad_face_upgrade: {
+    id: "sad_face_upgrade",
+    name: "Learn to Look Sadder",
+    nameBn: "আরও দুঃখী দেখতে শিখুন",
+    tier: 1,
+    cost: { taka: 150 },
+    target: "beg_click",
+    multiplier: 1.25,
+    type: "click_multiplier",
+    description: "Your lower lip trembles at will. Donations increase 25%.",
+    icon: "icons/sad_face.svg",
+    unlockCondition: { totalTakaEarned: 100 },
+  },
+
+  generator_upgrade: {
+    id: "generator_upgrade",
+    name: "Buy a Generator",
+    nameBn: "জেনারেটর কিনুন",
+    tier: 3,
+    cost: { taka: 3000 },
+    target: null,
+    type: "threat_immunity",
+    threatId: "power_cut",
+    description: "Eliminates power cut disruptions permanently. Diesel not included.",
+    unlockCondition: { businessOwned: "grocery_shop" },
+    oneTime: true,
+  },
+
+  buy_the_newspaper: {
+    id: "buy_the_newspaper",
+    name: "Buy The Daily Shorol Kotha",
+    nameBn: "দৈনিক সহজ কথা কিনুন",
+    tier: 8,
+    cost: { taka: 50_000_000 },
+    target: null,
+    type: "special",
+    effect: "disable_journalist_threat",
+    sideEffect: "enable_propaganda_income",      // +500 Public Support/sec
+    description: "The paper now runs daily editorials about your extraordinary leadership.",
+    oneTime: true,
+  },
+
+  // ...
+};
+Upgrade Purchase Logic
+// js/systems/upgrades.js
+
+function buy(upgradeId) {
+  const up = UPGRADES[upgradeId];
+  if (state.upgradesPurchased.includes(upgradeId)) return false;
+  if (!canAfford(up.cost)) return false;
+
+  deductCost(up.cost);
+  state.upgradesPurchased.push(upgradeId);
+  state.stats.totalUpgradesPurchased++;
+
+  // Apply immediate effects
+  applyUpgradeEffect(up);
+
+  resources.recalculateRates();
+  threats.refreshActive();
+  render.dirtyPanel("upgrades");
+  achievements.onUpgrade(upgradeId);
+  return true;
+}
+
+function canAfford(cost) {
+  if (cost.taka       && state.taka       < cost.taka)       return false;
+  if (cost.influence  && state.influence  < cost.influence)  return false;
+  if (cost.connections&& state.connections< cost.connections)return false;
+  return true;
+}
+________________________________________
+9. CLICK ACTION SYSTEM
+Click Handler
+// js/systems/clicks.js
+
+function handleClick(e) {
+  if (isInJail()) return;       // Clicking disabled in jail
+
+  const tier = TIERS[state.tier];
+  const action = tier.clickAction;
+
+  // Compute earnings
+  const takaGain        = state.takaPerClick;
+  const blackGain       = state.blackMoneyPerClick;
+  const influenceGain   = state.influencePerClick;
+  const fearGain        = action.fearPerClick || 0;
+
+  // Apply
+  state.addTaka(takaGain);
+  state.blackMoney     += blackGain;
+  state.influence      += influenceGain;
+  state.fear            = Math.min(100, state.fear + fearGain);
+
+  // Stats
+  state.clicksTotal++;
+
+  // Floating text effect at cursor position
+  notifications.floatText(`+${formatTaka(takaGain)}`, e.clientX, e.clientY, "taka");
+
+  // Random flavor text
+  const flavor = random.pick(action.flavors);
+  notifications.setFlavor(flavor);
+
+  // Trigger click animation on Rahim portrait
+  portrait.animateClick();
+
+  // Achievement check
+  achievements.onClick();
+}
+Click Multiplier Recalculation
+Called whenever an upgrade is purchased or people are bought:
+function recalculateClickPower() {
+  let mult = 1.0;
+
+  for (const upId of state.upgradesPurchased) {
+    const up = UPGRADES[upId];
+    if (up.type === "click_multiplier") mult *= up.multiplier;
+  }
+
+  state.takaPerClick = TIERS[state.tier].clickAction.takaPerClick * mult;
+}
+________________________________________
+10. EVENT & THREAT SYSTEM
+Event Schema
+// data/events.js
+
+export const EVENTS = {
+
+  vat_inspector: {
+    id: "vat_inspector",
+    name: "VAT Inspector Arrives",
+    nameBn: "ভ্যাট ইন্সপেক্টর এসেছেন",
+    tiers: [2, 3],
+    probability: 0.002,          // per tick (100ms) = ~3 times/hour at base
+    probabilityScaling: "accLevel", // higher ACC = more frequent
+    modal: {
+      title: "🚨 VAT INSPECTOR UDDIN HAS ARRIVED",
+      body: "Inspector Uddin is examining your shop. He has a clipboard. He is looking at you. He is looking at your cash box. He is smiling. That is not a good smile.",
+      options: [
+        {
+          label: "Pay Bribe (৳500)",
+          cost: { taka: 500 },
+          effect: { type: "dismiss" },
+          flavor: "Inspector Uddin pockets the money and nods. 'Very cooperative business, mashallah.'"
+        },
+        {
+          label: "Run Away",
+          cost: {},
+          effect: { type: "income_pause", seconds: 20, stockLoss: 0.2 },
+          flavor: "You sprint. Sandals flying. You return 20 seconds later. Your stock is 20% lighter."
+        }
+      ]
+    }
+  },
+
+  acc_raid: {
+    id: "acc_raid",
+    name: "ACC Investigation",
+    tiers: [6, 7, 8, 9, 10, 11, 12],
+    triggerCondition: { accLevel: 76 },   // Only fires above this threshold
+    probability: 0.0005,
+    modal: {
+      title: "🔴 ACC INVESTIGATION OPENED",
+      body: "The Anti-Corruption Commission has opened a formal case. Commissioner Taher is personally handling this. He has your bank records. All of them.",
+      options: [
+        { label: "Hire Lawyer (৳100,000)",  cost: { taka: 100_000 },    effect: { accReduction: 25 } },
+        { label: "Call High Court Contact", cost: { connections: 500 },  effect: { accReduction: 40 },
+          requiresPerson: "high_court_judge" },
+        { label: "Hope for the Best",       cost: {},                    effect: { assetSeizure: 0.3 } },
+      ]
+    }
+  },
+
+  cricket_distraction: {
+    id: "cricket_distraction",
+    name: "Bangladesh Cricket Match!",
+    tiers: [4, 5, 6, 7, 8, 9, 10, 11, 12],
+    probability: 0.0001,
+    modal: {
+      title: "🏏 BANGLADESH VS INDIA — WORLD CUP!",
+      body: "The nation holds its breath. Shakib is batting. The ACC has gone home. The RAB is watching on their phones. This is your window.",
+      options: [
+        {
+          label: "Sponsor the Team (৳1,000,000)",
+          cost: { taka: 1_000_000 },
+          effect: {
+            type: "buff",
+            duration: 300,             // 5 minutes
+            accLevelMult: 0.5,
+            threatProbabilityMult: 0.5,
+            supportGain: 2000,
+            message: "'Rahim Mia: True Fan of Bangladesh Cricket' — headline every paper."
+          }
+        },
+        { label: "Just Watch", cost: {}, effect: {} }
+      ]
+    }
+  },
+
+  // ...
+};
+Threat Tick Logic
+// js/systems/threats.js
+
+function tick(delta) {
+  // Escalate ACC based on black money ratio
+  const blackRatio = state.blackMoney / (state.taka + state.blackMoney + 1);
+  if (blackRatio > 0.5) {
+    state.accLevel = Math.min(100, state.accLevel + 0.5 * delta);
+  } else {
+    state.accLevel = Math.max(0,   state.accLevel - 0.2 * delta);
+  }
+
+  // Check newspaper stories (reduce public support)
+  // handled in its own subsystem
+
+  // Decay fear if no fear-generating clicks recently
+  // (handled in resource tick)
+}
+
+function roll(delta) {
+  // For each active event type at this tier
+  const tierEvents = getEventsForTier(state.tier);
+  for (const evt of tierEvents) {
+    if (!meetsConditions(evt)) continue;
+
+    // Scale probability by delta (per-tick prob → per-second)
+    const prob = evt.probability * (1000 / TICK_RATE_MS) * delta;
+    const scaled = applyProbabilityModifiers(prob, evt);
+
+    if (Math.random() < scaled) {
+      dispatch(evt);
+      return; // Only one event per tick
+    }
+  }
+}
+
+function dispatch(evt) {
+  if (state.activeEvent) return; // Don't stack events
+  state.activeEvent = { ...evt, startedAt: Date.now() };
+  modals.showEvent(evt);
+  audio.play("sfx/alert.mp3");
+}
+________________________________________
+11. PEOPLE (BRIBERY) SYSTEM
+People Schema
+// data/people.js
+
+export const PEOPLE = {
+
+  local_oc: {
+    id: "local_oc",
+    name: "Local Police OC",
+    nameBn: "স্থানীয় পুলিশ ওসি",
+    title: "Officer-in-Charge",
+    tier: 4,
+    cost: { taka: 500_000 },
+    bio: "OC Hossain. 22 years on the force. Has seen everything. Has receipts for nothing. His memory is excellent for traffic violations and mysteriously poor for everything involving Rahim Mia.",
+    portrait: "icons/people/oc.svg",
+    effects: [
+      { type: "threat_probability_reduction", threatId: "police_crackdown", reduction: 0.4 },
+    ],
+    businessBonus: null,
+  },
+
+  acc_chairman: {
+    id: "acc_chairman",
+    name: "ACC Chairman",
+    nameBn: "দুদক চেয়ারম্যান",
+    title: "Anti-Corruption Commission Chairman",
+    tier: 9,
+    cost: { taka: 1_000_000_000, connections: 1_000_000 },
+    bio: "Chairman Farid. Crusader against corruption. Author of 'Integrity in Public Service.' His book is in every government office. His bank account is in the Cayman Islands.",
+    portrait: "icons/people/acc_chairman.svg",
+    effects: [
+      { type: "acc_level_cap", maxLevel: 50 },
+      { type: "threat_probability_reduction", threatId: "acc_raid", reduction: 0.9 },
+    ],
+  },
+
+  // ...
+};
+People Panel Rendering
+Each bought person appears as a small portrait card in the “Network” panel. On hover, their bio and effects appear as a tooltip. The panel is organized by category: Law Enforcement, Judiciary, Media, Government.
+// js/ui/panels.js — people section
+
+function renderPeoplePanel() {
+  const container = document.getElementById("people-panel");
+  container.innerHTML = "";
+
+  const categories = ["law_enforcement", "judiciary", "media", "government", "international"];
+
+  for (const cat of categories) {
+    const owned = Object.keys(state.peopleBought)
+      .filter(id => PEOPLE[id].category === cat);
+    if (owned.length === 0) continue;
+
+    const section = createCategorySection(cat, owned);
+    container.appendChild(section);
+  }
+}
+________________________________________
+12. LAUNDERING MECHANIC
+The core tension mirror of the ACC mechanic. Black Money accumulates from high-tier businesses. If Black Money ratio exceeds safe thresholds, ACC level rises. Laundering structures convert Black → White over time.
+// js/systems/laundry.js
+
+const LAUNDRY_STRUCTURES = {
+  brick_kiln:    { cost: 50_000,     perSec: 500,    tier: 6 },
+  poultry_farm:  { cost: 200_000,    perSec: 2_000,  tier: 6 },
+  real_estate:   { cost: 500_000,    perSec: 8_000,  tier: 7 },
+  charity_school:{ cost: 300_000,    perSec: 5_000,  tier: 6, bonusSupport: 1 },
+  bank_branch:   { cost: 5_000_000,  perSec: 50_000, tier: 9 },
+  offshore_acct: { cost: 50_000_000, perSec: 500_000,tier: 10 },
+};
+
+function tick(delta) {
+  if (state.blackMoney <= 0) return;
+
+  const totalLaundryRate = getLaundryRate(); // sum of owned structures' perSec
+  const laundered = Math.min(totalLaundryRate * delta, state.blackMoney);
+
+  state.blackMoney -= laundered;
+  state.taka       += laundered;  // Converted to clean money
+
+  // Update laundry ratio for ACC tick
+  state.laundryRatio = state.taka / (state.taka + state.blackMoney + 1);
+}
+
+function getLaundryRatio() {
+  const total = state.taka + state.blackMoney;
+  if (total === 0) return 1;
+  return state.taka / total;
+}
+UI: A horizontal ratio bar labeled “WHITE ↔ BLACK” shows the current ratio. The ACC meter’s color is directly linked to this ratio. Tooltip: “Auditors love clean money. Everyone loves clean money. Make your money love cleanliness.”
+________________________________________
+13. ELECTION MINI-GAME
+Elections are triggered at Tiers 7, 10, and 12. Each is a finite-state machine.
+// js/systems/elections.js
+
+const ELECTION_STATES = {
+  SETUP:    "setup",
+  CAMPAIGN: "campaign",
+  VOTING:   "voting",         // Click battle
+  COUNTING: "counting",
+  RESULT:   "result",
+};
+
+/*
+  Setup:    Player spends campaign resources (taka + support)
+  Campaign: 30-second window to buy last-minute influence
+  Voting:   Click battle — N clicks in T seconds, opponent also clicks (auto)
+  Counting: Animated "ballot counting" (2 seconds)
+  Result:   Win/lose modal
+*/
+
+function startElection(tierId) {
+  state.electionState = {
+    fsm: ELECTION_STATES.SETUP,
+    tier: tierId,
+    cfg: ELECTION_CONFIG[tierId],
+    playerClicks: 0,
+    opponentClicks: 0,
+    startedAt: null,
+  };
+  modals.showElectionSetup(state.electionState);
+}
+
+function advanceFSM() {
+  const es = state.electionState;
+  switch (es.fsm) {
+    case ELECTION_STATES.SETUP:
+      if (canAffordCampaign(es)) {
+        deductCampaignCosts(es);
+        es.fsm = ELECTION_STATES.CAMPAIGN;
+        modals.showCampaign(es);
+      }
+      break;
+
+    case ELECTION_STATES.CAMPAIGN:
+      es.fsm = ELECTION_STATES.VOTING;
+      es.startedAt = Date.now();
+      es.clickDeadline = Date.now() + es.cfg.clickWindowMs;
+      modals.showVoting(es);
+      startOpponentAI(es);
+      break;
+
+    case ELECTION_STATES.VOTING:
+      resolveVoting(es);
+      break;
+  }
+}
+
+function resolveVoting(es) {
+  es.fsm = ELECTION_STATES.COUNTING;
+
+  // Player clicks + rigging bonus (from Election Commissioner if bought)
+  const riggingBonus = state.peopleBought["election_commissioner"] ? es.cfg.requiredClicks * 0.4 : 0;
+  const playerTotal  = es.playerClicks + riggingBonus;
+
+  // Opponent has fixed click count + public support modifier
+  const opponentTotal = es.opponentClicks * (1 + state.publicSupport / 100000);
+
+  setTimeout(() => {
+    es.fsm = ELECTION_STATES.RESULT;
+    es.won  = playerTotal > opponentTotal;
+    modals.showResult(es);
+    if (es.won) onElectionWin(es.tier);
+    else         onElectionLoss(es.tier);
+  }, 2000);
+}
+Election Click Battle UI: Full-screen overlay. Two click counters (Rahim’s vs Opponent’s). A ballot-box animation fills as you click. Crowd sound effect builds. Opponent’s count ticks up automatically (AI speed scales with tier). Deadline bar counts down.
+________________________________________
+14. UI LAYOUT & RENDERING
+DOM Structure
+<!-- index.html skeleton -->
+<div id="game-wrapper">
+
+  <!-- Three-column layout -->
+  <div id="panel-left">
+    <div id="portrait-container">
+      <img id="rahim-portrait" src="assets/portraits/portrait_t1.svg" />
+      <div id="portrait-tier-label"></div>
+    </div>
+    <button id="click-btn">BEG</button>
+    <div id="click-flavor"></div>
+    <div id="resource-display">
+      <div class="resource-row" id="res-taka"></div>
+      <div class="resource-row" id="res-tps"></div>
+      <div class="resource-row" id="res-influence"></div>
+      <div class="resource-row" id="res-fear"></div>
+      <div class="resource-row" id="res-support"></div>
+    </div>
+  </div>
+
+  <div id="panel-center">
+    <div id="tab-bar">
+      <button class="tab" data-tab="businesses">Businesses</button>
+      <button class="tab" data-tab="upgrades">Upgrades</button>
+      <button class="tab" data-tab="people">Network</button>
+      <button class="tab" data-tab="laundry">Laundry</button>
+      <button class="tab" data-tab="achievements">Achievements</button>
+      <button class="tab" data-tab="options">Options</button>
+    </div>
+    <div id="tab-content"></div>
+  </div>
+
+  <div id="panel-right">
+    <div id="acc-meter-container">
+      <div id="acc-label">ACC Level</div>
+      <div id="acc-bar"><div id="acc-fill"></div></div>
+      <div id="acc-status-text"></div>
+    </div>
+    <div id="threat-list"></div>
+    <div id="message-log"></div>
+  </div>
+
+  <!-- Modals layer -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal-box"></div>
+  </div>
+
+  <!-- Jail overlay -->
+  <div id="jail-overlay" class="hidden">
+    <img src="assets/portraits/rahim_jail.svg" />
+    <div id="jail-countdown"></div>
+    <button id="bail-btn">Post Bail</button>
+  </div>
+
+</div>
+
+<!-- Scrolling news ticker at absolute bottom -->
+<div id="news-ticker-bar">
+  <span id="ticker-breaking">BREAKING:</span>
+  <div id="ticker-track">
+    <span id="ticker-content"></span>
+  </div>
+</div>
+Render Loop
+// js/ui/render.js
+
+// Dirty flags — avoid rerendering unchanged panels
+const dirty = {
+  resources: true,
+  businesses: true,
+  upgrades: true,
+  people: true,
+  threats: true,
+  laundry: true,
+};
+
+function frame() {
+  if (dirty.resources)  renderResources();
+  if (dirty.businesses) renderBusinesses();
+  if (dirty.upgrades)   renderUpgrades();
+  if (dirty.people)     renderPeople();
+  if (dirty.threats)    renderThreats();
+  if (dirty.laundry)    renderLaundry();
+
+  // ACC meter always updates (smooth animation)
+  updateACCMeter();
+  updateJailTimer();
+
+  // Clear all dirty flags
+  Object.keys(dirty).forEach(k => dirty[k] = false);
+}
+
+export function dirtyPanel(panel) {
+  dirty[panel] = true;
+}
+________________________________________
+15. NEWS TICKER ENGINE
+The ticker generates satirical headlines procedurally from templates and current game state.
+// data/ticker_templates.js
+
+export const TICKER_TEMPLATES = [
+  // General
+  "{name} Donates Ambulance to Area He Controls",
+  "{name} Wins '{award}'; Award Committee Funded by {name}",
+  "Experts: Economy Looking Up; Source: {name}'s Economics Team",
+  "Opposition Leader Missing Since {day}; Family Says He Is 'On Vacation'",
+
+  // Tier-specific (tier field filters which can appear)
+  { tier: [1,2], text: "Local Youth {name} Shows Entrepreneurial Spirit; Police Not Called Yet" },
+  { tier: [4,5,6], text: "{name}'s Chanda Collection Described as 'Voluntary' by {name}" },
+  { tier: [7,8],   text: "Development Project in {name}'s District 40% Complete After 12 Years" },
+  { tier: [10,11,12], text: "Parliament Passes Bill in Record Time; 90% of Members Did Not Read It" },
+  { tier: [12],    text: "Prime Minister {name} Assures Nation Corruption is 'Top Priority'; \
+                          Prime Minister {name} Suspected of Corruption" },
+
+  // ACC-triggered
+  { condition: "accLevel > 60", text: "ACC Investigating 'Anonymous Businessman'; Sources Describe Him as 'Very Tall'" },
+  { condition: "accLevel > 85", text: "ACC Commissioner Transferred to Cox's Bazar; \
+                                       No Reason Given; Commissioner Looked Nervous" },
+];
+
+// js/ui/ticker.js
+
+const TICKER_INTERVAL_MS = 12000; // New headline every 12 seconds
+
+function generateHeadline() {
+  const applicable = TICKER_TEMPLATES.filter(t => {
+    if (typeof t === "string") return true;
+    if (t.tier && !t.tier.includes(state.tier)) return false;
+    if (t.condition && !evalCondition(t.condition)) return false;
+    return true;
+  });
+
+  const template = random.pick(applicable);
+  const text = typeof template === "string" ? template : template.text;
+
+  return text
+    .replace("{name}", "Rahim Mia")
+    .replace("{award}", random.pick(["Shrestha Shomajsevi", "Bishsho Bondhu Award", "Digital Icon Prize"]))
+    .replace("{day}", random.pick(["Tuesday", "Last Thursday", "Eid-ul-Fitr"]));
+}
+
+function start() {
+  tick();
+  setInterval(tick, TICKER_INTERVAL_MS);
+}
+
+function tick() {
+  const headline = generateHeadline();
+  const el = document.getElementById("ticker-content");
+  el.textContent = headline;
+  el.classList.remove("ticker-slide");
+  void el.offsetWidth; // Reflow to restart animation
+  el.classList.add("ticker-slide");
+}
+________________________________________
+16. ACHIEVEMENTS SYSTEM
+// data/achievements.js
+
+export const ACHIEVEMENTS = [
+  {
+    id: "one_taka_man",
+    name: "One Taka Man",
+    nameBn: "এক টাকার মানুষ",
+    description: "Earn your very first Taka.",
+    icon: "icons/ach/taka.svg",
+    condition: (state) => state.totalTakaEarned >= 1,
+    secret: false,
+  },
+  {
+    id: "biryani_budget",
+    name: "Biryani Budget",
+    description: "Spend ৳1,000,000 on biryani.",
+    condition: (state) => state.stats.totalBiryaniSpent >= 1_000_000,
+  },
+  {
+    id: "democracy_in_action",
+    name: "Democracy in Action",
+    description: "Win an election with 134% voter turnout.",
+    secret: false,
+    condition: (state) => state.stats.totalElectionsWon >= 1,
+  },
+  {
+    id: "technically_not_illegal",
+    name: "Technically Not Illegal",
+    description: "Complete an entire tier with zero jail time.",
+    secret: true,
+    condition: (state) => state.stats.tierCompleteNoJail >= 1,
+  },
+  // ...
+];
+
+// js/systems/achievements.js
+
+function check() {
+  for (const ach of ACHIEVEMENTS) {
+    if (state.achievementsUnlocked.includes(ach.id)) continue;
+    if (ach.condition(state)) unlock(ach);
+  }
+}
+
+function unlock(ach) {
+  state.achievementsUnlocked.push(ach.id);
+  notifications.showAchievement(ach);
+  audio.play("sfx/achievement.mp3");
+  render.dirtyPanel("achievements");
+}
+________________________________________
+17. SAVE / LOAD SYSTEM
+// js/engine/save.js
+
+const SAVE_KEY = "bhaisaheb_save_v1";
+
+function serialize(state) {
+  // Convert Sets to arrays, remove runtime-only fields
+  const clean = {
+    ...state,
+    lastTick: Date.now(),
+    // Strip non-serializable fields
+  };
+  return btoa(JSON.stringify(clean)); // Base64 encode for easy copy-paste backup
+}
+
+function deserialize(str) {
+  try {
+    return JSON.parse(atob(str));
+  } catch {
+    return null;
+  }
+}
+
+function save() {
+  const data = serialize(state);
+  localStorage.setItem(SAVE_KEY, data);
+  notifications.toast("Game saved. Your secrets are safe. For now.");
+}
+
+function load() {
+  const raw = localStorage.getItem(SAVE_KEY);
+  if (!raw) {
+    // Fresh game
+    Object.assign(state, deepClone(DEFAULT_STATE));
+    return;
+  }
+
+  const saved = deserialize(raw);
+  if (!saved) {
+    notifications.toast("⚠️ Save corrupted. Starting fresh. Like Rahim did.");
+    Object.assign(state, deepClone(DEFAULT_STATE));
+    return;
+  }
+
+  // Migrate older save versions
+  const migrated = migrate(saved);
+  Object.assign(state, migrated);
+
+  // Calculate offline earnings
+  const { taka, seconds } = calculateOfflineEarnings(state);
+  if (taka > 0) {
+    state.addTaka(taka);
+    modals.showOfflineEarnings(taka, seconds);
+  }
+}
+
+function hardReset() {
+  if (!confirm("Start completely over? All of Rahim's empire... gone?")) return;
+  localStorage.removeItem(SAVE_KEY);
+  Object.assign(state, deepClone(DEFAULT_STATE));
+  window.location.reload();
+}
+
+// Auto-save called from game tick
+export const auto = save;
+export { save, load, hardReset, serialize, deserialize };
+________________________________________
+18. AUDIO ENGINE
+// js/systems/audio.js
+
+const AUDIO_FILES = {
+  // Music
+  "audio/baul_sad.mp3":           null,
+  "audio/dhaka_bustle.mp3":       null,
+  "audio/political_march.mp3":    null,
+  "audio/state_orchestra.mp3":    null,
+  "audio/pm_triumph.mp3":         null,
+
+  // SFX
+  "sfx/coin.mp3":                 null,
+  "sfx/bribe_accepted.mp3":       null,
+  "sfx/jail_clang.mp3":           null,
+  "sfx/election_win.mp3":         null,
+  "sfx/acc_alarm.mp3":            null,
+  "sfx/achievement.mp3":          null,
+  "sfx/alert.mp3":                null,
+  "sfx/newspaper.mp3":            null,
+};
+
+let currentMusic = null;
+let musicVolume  = 0.4;
+let sfxVolume    = 0.7;
+let muted        = false;
+
+function init() {
+  // Preload all audio
+  for (const path of Object.keys(AUDIO_FILES)) {
+    const audio = new Audio(path);
+    audio.preload = "auto";
+    AUDIO_FILES[path] = audio;
+  }
+}
+
+function crossfadeTo(newTrack, duration = 2000) {
+  if (muted) return;
+  if (currentMusic) {
+    fadeOut(currentMusic, duration / 2);
+    setTimeout(() => fadeIn(AUDIO_FILES[newTrack], duration / 2), duration / 2);
+  } else {
+    fadeIn(AUDIO_FILES[newTrack], duration);
+  }
+  currentMusic = AUDIO_FILES[newTrack];
+}
+
+function play(sfxPath) {
+  if (muted) return;
+  const audio = AUDIO_FILES[sfxPath];
+  if (!audio) return;
+  const clone = audio.cloneNode(); // Allow overlapping sounds
+  clone.volume = sfxVolume;
+  clone.play();
+}
+________________________________________
+19. DATA FILES REFERENCE
+Counts & Scale
+Data File	Entries	Notes
+tiers.js	12 tiers	Full tier definitions
+businesses.js	~80 businesses	~6–8 per tier
+upgrades.js	~120 upgrades	~10 per tier
+people.js	~25 NPCs	Unlocked across tiers 4–12
+events.js	~40 events	Mix of threats and boons
+achievements.js	~60 achievements	~30% secret
+ticker_templates.js	~150 templates	Tier-filtered, condition-filtered
+flavor_text.js	~200 strings	Per-tier click flavor
+Localization Notes
+All user-facing strings should be defined in data files, not in engine code. This keeps the door open for full Bengali localization in a future pass. Each string field should have a companion nameBn / descriptionBn field even if initially empty.
+________________________________________
+20. DEVELOPMENT PHASES & MILESTONES
+Phase 0 — Scaffolding (1–2 weeks)
+•	☐ Repo setup, folder structure, index.html skeleton
+•	☐ CSS grid layout — three columns, ticker bar
+•	☐ State object with all resource fields
+•	☐ Tick engine running at 100ms
+•	☐ LocalStorage save/load working
+•	☐ Number formatter util (formatTaka)
+•	☐ Floating text notification on click
+Deliverable: Clicking a button adds a number to a counter. It saves. It loads. It has a scrolling ticker that says “Hello World” in three languages.
+Phase 1 — Core Loop, Tiers 1–3 (3–4 weeks)
+•	☐ Tier 1–3 data fully authored (businesses, upgrades, flavors)
+•	☐ Business purchase + cost scaling
+•	☐ Upgrade purchase + multiplier stack
+•	☐ Click action system with flavor rotation
+•	☐ Passive income tick
+•	☐ Tier completion detection + transition modal
+•	☐ Rahim portrait for tiers 1–3
+•	☐ Basic threat: local_mastaan, vat_inspector (modal system)
+•	☐ News ticker with tier 1–3 headlines
+Deliverable: Playable Tier 1–3 with save/load. Show to friends. Collect feedback.
+Phase 2 — Criminal Infrastructure, Tiers 4–6 (3–4 weeks)
+•	☐ Fear + Public Support resources active
+•	☐ Black Money accumulation
+•	☐ Laundering structures + ratio bar
+•	☐ ACC meter with escalation/decay logic
+•	☐ Jail system (overlay, countdown, bail button)
+•	☐ Henchmen (People system v1 — effect application)
+•	☐ Event dispatcher + modal system fully working
+•	☐ 15+ events authored for tiers 4–6
+•	☐ Biryani Economics upgrade
+•	☐ ACC raid, RAB event, journalist event
+Deliverable: Full criminal career playable. Real tension exists. The ACC meter makes you nervous.
+Phase 3 — Political Ascent, Tiers 7–10 (4–5 weeks)
+•	☐ Election mini-game FSM + click-battle UI
+•	☐ Full People panel with portrait cards
+•	☐ Newspaper buy mechanic (converts threat to income)
+•	☐ International diplomats (tier 10 NPCs)
+•	☐ Parliamentary mechanics (coalition, question hour)
+•	☐ 20+ events for tiers 7–10
+•	☐ Achievements system fully wired
+•	☐ ~40 achievements authored
+Deliverable: Full political career. Winning an election feels great and slightly disgusting.
+Phase 4 — Apex & Endings, Tiers 11–12 (3 weeks)
+•	☐ Ministry mechanics
+•	☐ Prime Minister power suite
+•	☐ Legacy Score resource
+•	☐ Four ending sequences (cutscene system)
+•	☐ Final achievement set
+•	☐ Hard reset / New Game+
+Deliverable: Complete game. All four endings reachable. Credits screen.
+Phase 5 — Polish (2–3 weeks)
+•	☐ Full audio pass (all SFX, music crossfade)
+•	☐ Rahim portrait for all 12 tiers (SVG artist needed)
+•	☐ Animation polish (click effects, tier transitions)
+•	☐ Balance pass (income curves, threat frequency)
+•	☐ Build script (single-file HTML output)
+•	☐ GitHub README with screenshots
+•	☐ Mobile layout (basic — functional on tablet)
+Deliverable: v1.0 release on GitHub.
+________________________________________
+Contributor Quick-Start
+# Clone
+git clone https://github.com/your-org/bhai-saheb
+cd bhai-saheb
+
+# Run locally (no build step needed)
+python3 -m http.server 8080
+# Open http://localhost:8080
+
+# Run build (single-file HTML output)
+python3 build.py
+# Output: dist/bhai-saheb.html
+Adding a New Business
+1.	Add entry to data/businesses.js
+2.	Add the tier field so it unlocks at the right tier
+3.	Add icon to assets/icons/
+4.	Done. The engine reads it automatically.
+Adding a New Event
+1.	Add entry to data/events.js
+2.	Set tiers array and probability
+3.	Write the modal text and option effects
+4.	Done.
+________________________________________
+Tech Debt & Known Constraints
+Performance: With 80+ businesses and 120+ upgrades, the recalculate loop runs every 100ms. On low-end machines this can cause jank. Mitigation: only recalculate rates on purchase events, not every tick. Use dirty flags aggressively.
+Large numbers: JavaScript loses floating point precision above 2^53 (~9 quadrillion). At Prime Minister tier, Taka values approach this. Consider using a simple BigInt wrapper or a game-number library for endgame tiers.
+Mobile: The three-column layout collapses to a single column on narrow screens. The click button moves to a sticky bottom bar. Full mobile UX is a Phase 5 concern.
+________________________________________
+“Eka haate tali baajey na — but with enough RAM, you can simulate the whole thing.”
+— Bhai Saheb Development Team (Currently Under Audit)

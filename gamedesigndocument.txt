@@ -1,0 +1,251 @@
+Table of Contents
+🇧🇩 BHAI SAHEB: FROM FOOTPATH TO FONOBHABAN	1
+TAGLINE	1
+EXECUTIVE SUMMARY	1
+CORE GAMEPLAY LOOP	1
+RESOURCES	1
+THE TWELVE TIERS OF POWER	1
+CROSS-CUTTING SYSTEMS	1
+UI DESIGN	1
+AUDIO DESIGN	1
+TECHNICAL SPECIFICATIONS	1
+MONETIZATION / DISTRIBUTION	1
+SATIRICAL DISCLAIMER (IN-GAME)	1
+DEVELOPMENT ROADMAP	1
+
+🇧🇩 BHAI SAHEB: FROM FOOTPATH TO FONOBHABAN
+A Satirical Clicker Game of Bangladeshi Political Ascent
+Game Design Document v1.0
+________________________________________
+TAGLINE
+“Shuru korun ek taka diye. Shesh korun poori Bangladesh niye.” (Start with one taka. End with all of Bangladesh.)
+________________________________________
+EXECUTIVE SUMMARY
+Bhai Saheb is a browser-based incremental clicker game set in a hilariously exaggerated version of Bangladesh. The player controls Rahim Mia — a scraggly, sandal-less young man from Mirpur who begins life begging outside a tea stall, and through cunning, corruption, bribery, and sheer audacity, claws his way to the Prime Minister’s chair at Fonobhaban. Along the way, he must manage resources like Taka (৳), Influence (প্রভাব), Fear (ভয়), and Public Support (জনসমর্থন) — all while dodging the ACC (Anti-Corruption Commission), the RAB, nosy journalists, and the occasional foreign ambassador who “has concerns.”
+The game is humorous, satirical, and lightly educational about the mechanics of political power in South Asia. It is not targeting any real individual — all characters are fictional archetypes lovingly assembled from decades of subcontinental political theater.
+________________________________________
+CORE GAMEPLAY LOOP
+CLICK → EARN RESOURCES → BUY UPGRADES/PEOPLE → UNLOCK NEW TIERS
+                                    ↓
+                         SURVIVE CRACKDOWNS
+                                    ↓
+                         RISE TO NEXT TIER
+At its heart: - Left panel: Click actions (manual resource generation) - Middle panel: Upgrades, Henchmen, and Business Empire (passive generation) - Right panel: Status, Threats, News Ticker, and Achievements
+Everything is click-driven. No timers, no energy systems. You play at your own pace. The game auto-saves. Progress is persistent.
+________________________________________
+RESOURCES
+Resource	Symbol	Description
+Taka	৳	Primary currency. Earned, extorted, laundered.
+Influence	প্রভাব	Political capital. Needed to unlock higher tiers.
+Fear	ভয়	Makes henchmen more efficient. Too much = revolt.
+Public Support	জনসমর্থন	Needed for elections. Can be bought.
+Black Money	কালো টাকা	Must be laundered. Stash grows suspiciously.
+Connections	যোগাযোগ	Bureaucratic network. Unlocks shortcuts.
+Whitened Money is laundered Black Money. The ratio of whitened to total money determines your ACC risk level, just like the DEA mechanic in Clicking Bad.
+________________________________________
+THE TWELVE TIERS OF POWER
+________________________________________
+TIER 1: THE FOOTPATH PHILOSOPHER
+Location: Outside Gulshan Tea Stall, Dhaka
+Rahim Mia sits on the footpath. He has one lungi, no shoes, and an expression that says “I have a plan.”
+Primary Click Action: BEG - Each click earns ৳1 - Animation: Rahim extends his hand. Passersby occasionally throw coins. - Flavor text rotates: “Bhai, ekta taka diben?” / “Khuda legse!” / “Amaar ma amar!”
+Passive Income Unlocks: - Sympathetic Auntie (৳50) — Gives you rice and ৳2/sec. Will occasionally scold you. - Rickshaw Parking Spot (৳200) — You “manage” a parking area. ৳5/sec. - Beggar Network (৳500) — You supervise 3 other beggars. They give you a cut. ৳12/sec.
+Upgrades: - Torn Shirt → Slightly Less Torn Shirt (+10% sympathy) - Learn to Look Sadder (+25% per click) - Memorize 3 Sad Stories (+50% earnings) - Get a Cute Kid to Hold (+100% public sympathy)
+Threat: Local Mastaan — A bully who randomly steals 10% of your taka stash. You must pay him ৳100 to make him go away. Later you will work for him.
+Tier Completion: Earn ৳2,000 total.
+________________________________________
+TIER 2: THE STREET ENTREPRENEUR
+Location: Motijheel Footpath Market
+Rahim now sells things. Mostly things he found. Sometimes things he technically borrowed.
+Primary Click Action: HAWK GOODS - Each click = ৳5 - Flavor: “Niye jan niye jan! Imported maal!” (Imported from where? Unclear.)
+Products You Sell: - Pirated DVDs — ৳3/sec (Rahim’s DVD collection includes “Avengers: Bangla Dubbing Cut”) - Fake Sunglasses — ৳7/sec (Branded: “Raybun”, “Guchi”, “Prada-ish”) - Herbal Chaa — ৳15/sec (Claims to cure 47 diseases) - Mobile Top-Up Reselling — ৳20/sec - Unlicensed Agarbatti — ৳8/sec (The scent of ambition)
+Upgrades: - Cart with Squeaky Wheel → Cart with Less Squeaky Wheel - Yell Louder (+30% manual click) - Hire a Small Boy to Yell For You (+25% passive) - Fake “Imported From Dubai” Stickers (+50% product value) - Learn to Bribe Traffic Sergeant (Unlocks extortion upgrade tree)
+Threat: VAT Inspector — Appears randomly. Demands ৳500 or shuts you down for 30 seconds. Counter: Pay the bribe (৳500) or Run Away (lose 20% stock).
+Tier Completion: Earn ৳15,000 total.
+________________________________________
+TIER 3: THE MICRO-BUSINESSMAN
+Location: Rahim’s First Shop — a tin-roofed shop in Badda
+Rahim now has an actual address. The sign reads: “Rahim Enterprise & Sons (No Sons Yet)”
+Click Action: NEGOTIATE DEALS - Each click earns ৳20 - Flavor: “Amar price final. Okay maybe not final.”
+Business Ventures: - Grocery Shop (Sundry Items) — ৳25/sec - Secondhand Phone Repair — ৳40/sec (Fixes phones with whatever is lying around) - Tiffin Delivery Service — ৳55/sec (Rahim does not know what is in the tiffins) - Tuition Center — ৳70/sec (Rahim teaches things he half-remembers) - Construction Materials (Sand/Brick) — ৳120/sec (Where did the sand come from? River. Which river? Don’t ask.)
+Upgrades: - Cash Box → Actually Lock the Cash Box - One Employee (Cousin) (+30%) - Two Employees (Other Cousins) (+60%) - Get a Trade License (Reduces harassment by 40%) - Bribe Ward Commissioner (Unlocks “informal protection”) - Join Local Business Association (Unlocks Influence generation)
+Threats: - Fire from Competitor — Malicious rival burns your shop (hypothetically). Lose 10 seconds of income. Counter: Pay mastaan ৳2,000 for “protection.” - Power Cut — Dhaka’s eternal gift. Income paused for 15 seconds. Counter: Generator (৳3,000) permanently solves this.
+Tier Completion: ৳100,000 total + 50 Influence points.
+________________________________________
+TIER 4: THE MASTAAN
+Location: Mirpur-10 Roundabout, de facto “office”
+Rahim no longer sells things. He collects money from people who sell things. The distinction, he assures everyone, is very important.
+Click Action: COLLECT CHANDA - Each click: ৳100 + 2 Fear - Flavor: “Apnar shop ki bhalo ache? Amra nischit korte chai.”
+Extortion Empire: - Tea Stall Chanda — ৳50/sec - Rickshaw Stand Fee — ৳120/sec - Market Chanda — ৳200/sec (Protection from unspecified threats) - Construction Site “Safety Fee” — ৳300/sec - Transport Route Control — ৳500/sec
+NEW MECHANIC: FEAR vs. SUPPORT BALANCE - Fear makes henchmen collect faster - Too much Fear → Shopkeepers complain → Newspaper article → Police interest - Optimal zone: Fear 40-70. Under 40 = henchmen lazy. Over 85 = ACC investigation triggered.
+Henchmen Roster (unlockable): - Milon Bhai — First henchman. ৳1,000. Slightly frightening. Carries umbrella menacingly. - Sohel Pahelwan — Weightlifter. ৳3,000. Very intimidating. Also moonlights as wedding DJ. - Cyber Cafe Emon — Handles “digital threats.” ৳2,500. Surprisingly competent. - Lawyer Advocate Sabur — Not scary but knows loopholes. ৳5,000. Reduces legal risk 25%.
+Threats: - Rival Mastaan Invasion — Karim Group moves into your area. Wage turf war (click battle: 50 clicks in 30 sec) or buy them off (৳10,000). - Police Crackdown — Officer Islam arrives. Pay ৳5,000 or lose one henchman to jail. - Journalist Snooping — Prothom Alo reporter spotted. Bribe (৳8,000) or stories get written. Stories lower Public Support.
+Tier Completion: ৳500,000 total + 200 Influence + Fear 40+.
+________________________________________
+TIER 5: THE PARTY CADRE
+Location: Local Party Office (Green Party or Red Party — both equally fictional)
+Rahim attends his first political rally. He holds a banner. He chants slogans he doesn’t fully understand. He is noticed.
+Welcome Message: “Congratulations! You have joined the [REDACTED] Party’s Youth Wing. Your criminal record has been… reviewed and found acceptable.”
+Click Action: ORGANIZE RALLY - Each click: ৳50 + 5 Influence + 3 Public Support
+Party Activities: - Ward Level Rally Organizing — ৳200/sec + 10 Influence/sec - Voter List “Preparation” — ৳300/sec (Some names added. Some names… relocated.) - Procession Management — ৳400/sec (Renting buses, distributing biryani) - Media Liaison — ৳600/sec (Calling TV channels to cover the rally) - Student Wing Recruitment — ৳800/sec (Impressionable young men with nothing better to do)
+NEW MECHANIC: BIRYANI ECONOMICS Biryani is the universal political currency of South Asia. Spending ৳10,000 on Rally Biryani gives +500 instant Public Support. But beware: the biryani receipt exists. The ACC might ask about it.
+Party Leadership Interactions: - Neta Ji — The area’s big leader. Periodically calls. Demands 30% of your earnings as “party fund.” In return: protection from police, tender assignments, and mysterious immunity. - Party Secretary Moazzem — Sycophant gatekeeper. Bribing him (৳20,000) gets you direct access to Neta Ji.
+Threats: - Opposition Activists — Hartaal (strike) called! Income drops 50% for 60 seconds. Counter: Counter-rally (costs ৳15,000) or Wait it out. - Internal Party Rival Siddique — Competing for the same position. Secret smear campaign costs ৳25,000 but eliminates him from the running.
+Tier Completion: ৳2,000,000 total + 1,000 Influence + 500 Public Support.
+________________________________________
+TIER 6: THE UNION BOSS
+Location: Dhaka City Thana Level
+Rahim now controls multiple unions: Transport Workers, Garment Subcontractors, and the mysteriously powerful “Association of Miscellaneous Traders.”
+Click Action: CALL STRIKE / LIFT STRIKE (Toggle — call strike = pressure, lift strike = receive payment) - Calling strike: +100 Fear, +50 Influence - Lifting strike: +৳5,000 instantly
+Union Empire: - Transport Workers Union — ৳2,000/sec (Every bus, truck, CNG pays a cut) - Garment Subcontractor Union — ৳3,500/sec (Factory owners suddenly cooperative) - Market Trader Union — ৳2,500/sec - Hospital Supplier Union — ৳4,000/sec (Medicines? Hopefully.) - Government Tender Syndicate — ৳6,000/sec (You win 100% of tenders. Amazing.)
+Laundering Mechanic Unlocked: Black Money now accumulates fast. You must launder it through: - Brick Kiln (৳50,000) — Converts ৳500/sec Black to White - Poultry Farm (৳200,000) — ৳2,000/sec - Real Estate “Company” — ৳500,000 — ৳8,000/sec - School/Madrasa (Charity Cover) — ৳300,000 — ৳5,000/sec + Public Support bonus
+Threats: - ACC Notice — Arrives if Black Money > 60% of total. Hire lawyer (৳100,000) or face -30% asset seizure. - RAB Operation — Random. Lose 2 henchmen. Very scary animated sequence with flashing blue lights. - International NGO Report — Foreign organization “reports concerns.” Lose 200 Public Support. Counter: Tweet that it’s a conspiracy.
+Tier Completion: ৳10,000,000 total + 5,000 Influence + Laundry capacity > 50%.
+________________________________________
+TIER 7: THE UPAZILA CHAIRMAN
+Location: Rahim’s First Official Government Office (Has an AC!)
+Rahim wins an election. Well — “wins.” The vote count was supervised by his own people.
+Election Mini-Game: - Spend ৳5,000,000 on campaign + 2,000 Public Support to trigger election - Click-battle: must click 200 times in 60 seconds (ballot stuffing animation) - Success rate scales with bribes paid to Election Officers
+Official Powers Unlocked: - Development Fund (৳ arrives monthly) — A government stipend of ৳500,000/month for “development.” Mostly unspent on development. - Land Office Access — Mutate land records. ৳10,000/sec in unofficial fees. - Project Award Power — All local projects go to your companies. ৳15,000/sec.
+Staff: - UNO (Upazila Nirbahi Officer) — Government man. Technically your supervisor. Practically terrified of you. Bribeable for ৳200,000. - Police OC — Buy for ৳300,000. Gives you +50% immunity from random crackdowns.
+Threats: - Audit by Ministry — Random. Costs ৳2,000,000 to “handle.” - Student Protest — Local students protest your corruption. Can disperse with goons (Fear -10, costs henchmen durability) or hold press conference (costs ৳500,000, regain 300 Public Support). - Rival Party Wins Upazila Next Door — Their influence bleeds into your territory. -10% income until you buy or intimidate their chairman.
+Tier Completion: ৳50,000,000 + 20,000 Influence + 3,000 Public Support.
+________________________________________
+TIER 8: THE DISTRICT HEAVY
+Location: District Headquarters. Rahim has a motorcade now. (Two motorcycles.)
+Click Action: SIGN CONTRACTS - Each click: ৳10,000 + 20 Influence
+Mega Projects (Passive Income): - Road Project (Perpetually Under Construction) — ৳50,000/sec (Same road. Different contractor. Same Rahim.) - Bridge That Wobbles — ৳80,000/sec (Engineers certified it. Probably.) - Digital Center (No Internet) — ৳60,000/sec - Hospital Equipment (Still in Boxes) — ৳90,000/sec - School Building (Ghost Teachers) — ৳70,000/sec
+NEW MECHANIC: THE NEWSPAPER PROBLEM A Dhaka-based newspaper (The Daily Shorol Kotha) now runs investigative stories. Each story reduces Public Support by 500. Three stories in a row trigger a “National Attention” event — increased ACC scrutiny for 120 seconds.
+Counter-Journalism Options: - Buy Ad Space — ৳1,000,000/story. Paper goes oddly quiet. - Friendly Phone Call — Spend 500 Influence. Editor “reconsiders” the story. - Defamation Case — Hire Advocate Sabur. Costs ৳500,000 + 200 Connections. Silences journalist for 60 seconds. - Buy the Newspaper — ৳50,000,000 one-time. The Daily Shorol Kotha is now The Daily Rahim News. Stories now praise you.
+Tier Completion: ৳250,000,000 + 100,000 Influence + 20,000 Public Support.
+________________________________________
+TIER 9: THE DIVISIONAL GODFATHER
+Location: Divisional Commissioner’s Guesthouse (You’ve moved in permanently.)
+Click Action: AWARD TENDERS - Each click: ৳100,000 + 50 Influence
+Empire Expands: - Bank Branch (Yours) — ৳300,000/sec (Loans to yourself. Unpayable. That’s fine.) - Customs Clearing House — ৳500,000/sec (Everything clears. For a fee.) - Highway Toll Collection — ৳700,000/sec - Import License Monopoly — ৳1,000,000/sec - Land Acquisition “Agency” — ৳1,500,000/sec (Farmers very kindly give up land. Very kindly.)
+Special Characters: - Brigadier (Retd.) Akbar — A powerful military contact. Costs 50,000 Connections. Provides near-total immunity from RAB operations. - High Court Lawyer Rafiqul Islam — ৳10,000,000 retainer. Provides “legal cushion” — one free ACC case dismissal per 10 minutes. - Central Bank Governor — Costs 200,000 Connections. Allows unlimited “export proceeds” laundering.
+Threats: - Interpol Watch List — If Black Money > 80% ever. Name appears on global list. Foreign assets frozen. Must hire international fixer (৳5,000,000) immediately. - Army “Concern” — If Fear > 90 for sustained period. Khaki-colored warning screen. Must do a “reform gesture” — donate a school, release some prisoners, something. - Popular Uprising — Spontaneous! Triggered by too many student protest events unaddressed. Costs 50% of Public Support. Only way out: emergency ৳5,000,000 “development fund disbursement” OR trigger a Cricket World Cup Distraction (explained below).
+Tier Completion: ৳1,000,000,000 (one billion) + 500,000 Influence + 50,000 Public Support.
+________________________________________
+TIER 10: THE MEMBER OF PARLIAMENT
+Location: Jatiya Sangsad, Dhaka (You have a seat. Literally.)
+Welcome Cutscene: Rahim in a white panjabi, garlands around neck, surrounded by applauding supporters. The election was “historic.” Turnout: 134%.
+Click Action: PASS/BLOCK LEGISLATION - Pass Bill: ৳500,000 + 200 Influence - Block Bill: ৳200,000 + 100 Connections (someone paid you to block it)
+Parliamentary Mechanics: - Coalition Management — You must keep 15 other MPs loyal. Each costs ৳2,000,000/min to maintain. - Question Hour Dodge — Random questions asked in parliament. Must spend Connections to divert or answer. Getting caught in a lie = -5,000 Public Support. - Standing Committee Chair — Pick one: Finance (৳10,000,000/sec), Home Affairs (reduces all police threats), Public Works (tender bonanza ৳15,000,000/sec).
+International Friends: - Chinese Ambassador Chen — Brings infrastructure deals. ৳20,000,000/sec but requires public statement about “regional stability.” - American Ambassador Bradford — Brings “capacity building” funds. ৳5,000,000/sec but comes with “democracy concerns” that reduce Fear effectiveness. - Indian Diplomat Sharma — Most valuable. ৳25,000,000/sec. Provides immunity from certain military events. Does occasionally call at midnight. - Middle Eastern Sheikh — Brings remittance economy benefits. ৳18,000,000/sec. Occasionally asks for workers at sub-market wages.
+Tier Completion: ৳10,000,000,000 + 2,000,000 Influence + 500,000 Public Support.
+________________________________________
+TIER 11: THE MINISTER
+Location: Ministry Building, Secretariat, Dhaka
+Rahim is handed a ministry. He picks Ministry of Everything Important.
+Click Action: ISSUE CIRCULAR - Each click: ৳2,000,000 + 500 Influence - Flavor: “This circular supersedes all previous circulars, including those not yet written.”
+Ministry Powers: - Policy Making — Pass policies that directly benefit your companies. ৳50,000,000/sec. - Regulatory Capture — All regulators now report to you (spiritually). Threats from ACC/RAB drop 80%. - Budget Allocation — Skim off the national development budget. ৳100,000,000/sec. - Cabinet Alliance — Buy 3 other ministers. Together you are unstoppable (in meetings).
+The Bureaucrat Web: You can now hire senior government officials: - Joint Secretary Habib — Redirects all official correspondence away from you - Additional Secretary Kamrul — Signs anything. Anything. - Secretary Firoz — Costs ৳500,000,000 but gives you functional control of an entire ministry
+Threats: - Supreme Court Order — Can’t be bribed easily. Must use Connections + High Court Lawyer + Attorney General contact. - International Press — BBC Bangla, Al Jazeera — they’re sniffing. Must counter with state media blitz (costs ৳200,000,000). - Domestic Opposition Alliance — All opposition parties unite for 120 seconds. Income -30%. Must deploy both counter-rally AND media control simultaneously.
+Tier Completion: ৳100,000,000,000 + 10,000,000 Influence + 1,000,000 Public Support.
+________________________________________
+TIER 12: PRIME MINISTER
+Location: Fonobhaban, Dhaka
+“Welcome to Fonobhaban, Honorable Prime Minister Rahim Mia.”
+Final Election: A massive click battle. 500 clicks in 90 seconds. Opposition attempts to interfere. Supporters pour in. It is magnificent.
+Idle Description: Rahim sits at his desk. A full portrait of his previous Tier 1 self (begging outside a tea stall) hangs on the wall. He smiles. The AC is on full blast.
+Click Action: GOVERN - Each click: ৳10,000,000 + 5,000 Influence + 1,000 Public Support
+National Institutions Under Control: - Bangladesh Bank — Unlimited money printing. ৳infinite/sec (but triggers inflation mechanic) - State Media BRTV — All news is good news about Rahim. Public Support +1,000/sec - Military Liaison — Unlocked. +Complete Fear immunity - Foreign Ministry — Remittance, aid, FDI all flow through your desk fee
+Final Mechanics:
+LEGACY SCORE — A new resource. Build legacy through: - Infrastructure projects (real ones) - Disaster response - Diplomatic wins
+…or ignore it and keep accumulating Taka.
+OPPOSITION MANAGEMENT: - Exile (৳500,000,000 — send them abroad permanently) - Rehabilitation (Public Support +50,000 — forgive them publicly, they become allies) - Litigation (৳1,000,000,000 — they’re in court forever)
+WIN CONDITION OPTIONS (multiple endings):
+1.	“Father of the Nation 2.0” — Maximum Legacy Score + Public Support > 10,000,000. You are beloved. Statue commissioned.
+2.	“Comfortable Exile” — Black Money > ৳1 trillion, transfer to foreign accounts, fly to London. Achievement unlocked: “The Classic.”
+3.	“Dynasty Mode” — Install a family member as successor. Legacy continues. New game+.
+4.	“Reform Ending” — At Tier 12, click the secret “Actually Govern” button. Triggers a cinematic. Rahim looks at portrait of his begging self. He… changes things. Rare ending. Achievements: “Wait, Is This Character Development?”
+________________________________________
+CROSS-CUTTING SYSTEMS
+THE NEWSPAPER TICKER
+A scrolling news ticker runs across the bottom of the screen at all times. Headlines are procedurally generated and reference your current tier and actions:
+•	“Local Businessman Rahim Mia Donates Ambulance to Area He Controls”
+•	“Rahim Mia Wins ‘Shrestha Shomajsevi’ Award; Award Committee Funded by Rahim Mia”
+•	“Experts: Economy Looking Up; Source: Rahim Mia’s Economics Team”
+•	“Opposition Leader Missing Since Tuesday; Family Says He Is ‘On Vacation’”
+•	“Flood Victims Receive Relief; Relief Distribution by Rahim Mia Witnessed by Rahim Mia’s Media”
+•	“Digital Bangladesh Initiative Progresses; 4 of 7 Computers Now Working”
+THE JAIL SYSTEM
+Getting caught triggers Jail Time — a temporary lockout (10-60 seconds) during which: - Passive income drops 80% - Henchmen efficiency drops 50% - A countdown clock shows time remaining - A small Rahim animation shows him in a cell, eating biriyani (brought by Auntie) - Bail mechanic: Spend Taka/Connections to reduce jail time
+Jail lengths: - Minor infraction (street selling without license): 10 sec - Extortion caught: 30 sec - ACC raid: 60 sec - Full corruption investigation: 120 sec (Very rare. Very expensive to escape.)
+THE ACC (ANTI-CORRUPTION COMMISSION)
+The ACC works like the DEA in Clicking Bad. It is: - Chronically underfunded - Often politicized - But occasionally, terrifyingly, effective
+ACC Threat Level (shown as a meter): - 0-20%: Green. They’ve heard of you but don’t care. - 21-50%: Yellow. A file with your name exists somewhere. - 51-75%: Orange. An investigator has been assigned. He can be bribed. - 76-90%: Red. Full case opened. Must hire top lawyer + spend Connections. - 91-100%: CRIMSON. National-level investigation. Game penalty event. Costs 30% of assets.
+What raises ACC level: - High ratio of Black to White money - Newspaper stories - International pressure - Being too visible/bragging in news
+What lowers ACC level: - Laundering (the core loop) - Bribing the investigator - Buying the commission’s chairman (expensive: 1,000,000 Connections) - Staging a counter-investigation against someone else (deflection) - Donating to a charity publicly
+POLITICAL PARTIES
+The player joins one of two fictional parties. They look slightly different but function identically: - Awami Janagoshthi (Green) — Color: Forest Green. Symbol: Rowing Boat - Bangladesh Rashtriya Morcha (Red) — Color: Deep Red. Symbol: Sheaf of Wheat
+Flavor text changes based on party. Rival party events vary. Mechanically: same.
+There is a secret third option: Independent (White). Harder start, more diplomatic flexibility, unlocked after reaching Tier 10 once.
+CRICKET WORLD CUP DISTRACTION
+Periodically, a Cricket Event is announced. If Bangladesh is playing (or “playing”), clicking the Support National Team button spends ৳1,000,000 to sponsor the team. During the match: - ALL threat levels temporarily drop 50% - Newspaper writes exclusively about cricket - Public Support +2,000 - ACC goes home to watch the match
+The commentary: “Rahim Mia, the man who loves cricket almost as much as tenders.”
+THE BUY PEOPLE MECHANIC
+At any tier from 4 onward, specific NPCs can be permanently “bought”:
+Person	Cost	Effect
+Local Police OC	৳500,000	-40% police raid chance
+District SP	৳5,000,000	Immunity from tier 4-5 threats
+DIG	৳20,000,000	-70% RAB interference
+District Judge	৳50,000,000	One case dismissed/10 min
+High Court Judge	৳200,000,000	Nearly untouchable
+Newspaper Editor	৳30,000,000	Converts one paper to your mouthpiece
+TV Channel Owner	৳150,000,000	Converts one channel to your propaganda
+University VC	৳10,000,000	Generates youth support passively
+Election Commissioner	৳500,000,000	Auto-wins next election
+ACC Chairman	৳1,000,000,000	Near-immunity from ACC
+Chief Justice	৳2,000,000,000	Full legal invincibility
+Buying people makes them appear as small portrait icons in a “Network” panel. Hovering shows their title and bribery amount, with a humorous bio. Example: “Judge Rahman. Graduated top of class from Dhaka University. Has an excellent memory for everything except the cases involving Rahim Mia.”
+ACHIEVEMENTS
+A full achievements system. Selected samples:
+Early Game: - “One Taka Man” — Earn your first taka - “Maa Amaar Kanna” — Master the sad-face begging click - “Entrepreneur Spirit” — Sell your first pirated DVD - “Chai Pe Charcha” — Spend 1 hour total at Tier 1
+Mid Game: - “Salam Mafia” — Hire your first henchman - “The Chanda Economy” — Collect from 10 different sources - “VAT Free Zone” — Bribe 10 VAT inspectors - “Biryani Budget” — Spend ৳1,000,000 on biryani - “Ekta Party, Ekta Dream” — Join political party - “Winner Winner Chicken Biryani” — Win first election
+Late Game: - “Who Audits the Auditors?” — Bribe ACC three times - “The Great Whitewash” — Launder ৳1,000,000,000 - “Bridge to Somewhere (My Pocket)” — Complete 5 infrastructure projects - “Diplomatic Immunity (Unofficial)” — Buy 3 foreign diplomats drinks - “Press Freedom” — Own 3 media outlets - “E Desh Amar” — Reach Prime Minister
+Humor/Secret: - “Technically Not Illegal” — Complete a full tier with 0 jail time - “The ACC Can’t Read” — Reach Crimson ACC level and escape - “Democracy in Action” — Win election with 134% turnout - “Swiss Miss” — Transfer ৳1 trillion to Swiss account - “Reform? What Reform?” — Click the “Actually Govern” button and immediately undo it - “Grandfather of Democracy” — Get the Reform Ending
+________________________________________
+UI DESIGN
+Color Palette: - Background: Deep forest green (Bangladesh national color) - Panels: Warm cream/parchment (newspaper aesthetic) - Accent: Gold/saffron - Threat alerts: Crimson
+Layout (Desktop, 3-column):
+┌─────────────────┬────────────────────┬─────────────────┐
+│  RAHIM MIA      │  UPGRADES &        │  STATUS         │
+│  [Portrait]     │  BUSINESSES        │  PANEL          │
+│                 │                    │                  │
+│  [CLICK BTN]    │  [Scrollable List] │  Resources      │
+│  Primary Action │                    │  Threat Meters  │
+│                 │  PEOPLE YOU OWN    │  Achievements   │
+│  STATS          │  [Portrait Row]    │  Messages       │
+│  Taka: ৳XXX     │                    │                  │
+│  /sec: ৳XXX     │  LAUNDRY           │  [News Ticker]  │
+│  Influence:XXX  │  [Ratio Bar]       │                  │
+└─────────────────┴────────────────────┴─────────────────┘
+              [SCROLLING NEWS TICKER]
+Rahim’s Portrait evolves with each tier: - Tier 1: Torn lungi, bare feet - Tier 3: Plastic sandals, ironed shirt - Tier 5: Panjabi, plastic watch - Tier 7: Suit (slightly ill-fitting), real watch - Tier 9: Expensive suit, security guard behind him - Tier 11: White panjabi, reading glasses, absolutely zero accountability - Tier 12: Full Prime Ministerial regalia. Flag behind him. He has arrived.
+________________________________________
+AUDIO DESIGN
+Background Music: - Tier 1-2: Slow, melancholy Baul-influenced tune - Tier 3-5: Upbeat, slightly chaotic Dhaka city ambiance - Tier 6-8: Dramatic tabla-driven political march - Tier 9-11: Orchestral, pompous “state function” music - Tier 12: Full orchestral national-anthem-adjacent triumph
+Sound Effects: - Coin click: “টুং” (a small coin sound) - Bribe accepted: Cash register + man whispering “shukriya” - Jail: Metal clang + Rahim saying “Arre bhai!” - Election win: Fireworks + crowd cheering “Rahim Bhai Zindabad!” - ACC raid alarm: Dramatic horn + footsteps - Newspaper negative story: Typewriter clacking + dramatic sting
+________________________________________
+TECHNICAL SPECIFICATIONS
+Platform: Desktop browser (Chrome, Firefox, Edge) Technology: HTML5 / JavaScript / CSS3 (single-file, like Clicking Bad) Save System: LocalStorage auto-save every 60 seconds + manual save No server required — fully client-side Responsive: Desktop primary, tablet functional, mobile limited
+Data Architecture (inspired by Clicking Bad): - Game state object: resources, tier, owned businesses, owned people, threat levels - Tick system: every 100ms, passive income calculated - Event system: random events fire based on probability × tier - Save: JSON serialized to localStorage with Base64 encoding
+________________________________________
+MONETIZATION / DISTRIBUTION
+Free to Play. No ads. No IAP. (Ironic, given the subject matter.) Open source on GitHub.
+Optional: A “Patron” badge in-game if you donate — your name appears in the “Rahim Mia’s Donor List (Tax Deductible)” screen.
+________________________________________
+SATIRICAL DISCLAIMER (IN-GAME)
+“This game is entirely fictional. Any resemblance to actual politicians, living or dead or currently under corruption investigation, is purely coincidental and also hilarious. The game does not endorse corruption. It merely simulates it, lovingly, with sound effects. Rahim Mia is his own man. Bhai Saheb is a work of satire protected under the sacred tradition of laughing so you don’t cry. Play responsibly. Vote wisely.”
+— The Bhai Saheb Development Team (Currently Under Audit)
+________________________________________
+DEVELOPMENT ROADMAP
+v0.1 — Proof of Concept - Tiers 1-3 playable - Basic click loop - News ticker
+v0.2 — The Criminal Years - Tiers 4-6 playable - Fear/Support mechanic - Jail system - ACC meter
+v0.5 — The Political Rise - Tiers 7-10 - Election mini-games - Buy-people mechanic - Newspaper system
+v0.8 — The Apex - Tiers 11-12 - All ending sequences - Achievements - Full audio
+v1.0 — Launch - Polish pass - Achievement balancing - Mobile layout (basic) - GitHub open source release
+________________________________________
+Document ends here. Game begins. “Eka haate tali baajey na — but with enough taka, you can hire someone to clap.”
